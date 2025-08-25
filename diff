@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mendonça Imóveis - Seu novo lar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="font-sans text-gray-800">
+
+  <!-- Header -->
+  <header class="flex justify-between items-center p-4 bg-white shadow">
+    <div class="text-2xl font-bold text-blue-600">Mendonça Imóveis</div>
+    <a href="https://wa.me/5512974065863" 
+       class="bg-green-500 text-white px-4 py-2 rounded-lg shadow hover:bg-green-600">
+       WhatsApp
+    </a>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative bg-cover bg-center h-[500px]" style="background-image:url('images/hero.jpg');">
+    <div class="absolute inset-0 bg-black bg-opacity-40 flex flex-col justify-center items-center text-center text-white p-6">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">Seu novo lar está aqui</h1>
+      <p class="text-lg md:text-xl mb-6">Apartamentos pelo Minha Casa Minha Vida em condições especiais</p>
+      <a href="#form" class="bg-yellow-500 text-black px-6 py-3 rounded-lg text-lg font-semibold shadow hover:bg-yellow-600">
+        Quero Receber Informações
+      </a>
+    </div>
+  </section>
+
+  <!-- Benefícios -->
+  <section class="py-12 px-6 text-center bg-gray-50">
+    <h2 class="text-3xl font-bold mb-8">Por que escolher este imóvel?</h2>
+    <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+      <div class="p-6 bg-white rounded-2xl shadow">✅ Localização privilegiada</div>
+      <div class="p-6 bg-white rounded-2xl shadow">✅ Financiamento facilitado</div>
+      <div class="p-6 bg-white rounded-2xl shadow">✅ Condomínio com lazer completo</div>
+    </div>
+  </section>
+
+  <!-- Galeria -->
+  <section class="py-12 px-6">
+    <h2 class="text-3xl font-bold text-center mb-8">Veja como será seu novo lar</h2>
+    <div class="grid md:grid-cols-3 gap-4">
+      <img src="images/foto1.jpg" class="rounded-xl shadow">
+      <img src="images/foto2.jpg" class="rounded-xl shadow">
+      <img src="images/foto3.jpg" class="rounded-xl shadow">
+    </div>
+  </section>
+
+  <!-- Oferta -->
+  <section class="py-12 px-6 bg-yellow-100 text-center">
+    <h2 class="text-3xl font-bold mb-4">Unidades a partir de R$ 285.990</h2>
+    <p class="text-lg mb-6">Entrada facilitada e parcelas que cabem no seu bolso</p>
+    <a href="#form" class="bg-blue-600 text-white px-6 py-3 rounded-lg text-lg font-semibold shadow hover:bg-blue-700">
+      Quero Garantir Minha Unidade
+    </a>
+  </section>
+
+  <!-- Formulário -->
+  <section id="form" class="py-12 px-6 bg-gray-50">
+    <h2 class="text-3xl font-bold text-center mb-6">Cadastre-se e receba informações</h2>
+    <form id="leadForm" class="max-w-lg mx-auto bg-white p-8 rounded-2xl shadow space-y-4">
+      <input type="text" id="nome" placeholder="Nome" class="w-full border p-3 rounded-lg" required>
+      <input type="tel" id="telefone" placeholder="Telefone / WhatsApp" class="w-full border p-3 rounded-lg" required>
+      <input type="email" id="email" placeholder="E-mail" class="w-full border p-3 rounded-lg" required>
+      <select id="interesse" class="w-full border p-3 rounded-lg" required>
+        <option value="">Selecione o interesse</option>
+        <option>2 Dormitórios</option>
+        <option>3 Dormitórios</option>
+        <option>Casa</option>
+        <option>Apartamento</option>
+      </select>
+      <button type="submit" class="w-full bg-green-500 text-white py-3 rounded-lg text-lg font-semibold hover:bg-green-600">
+        Quero meu imóvel agora
+      </button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-blue-600 text-white text-center p-6">
+    <p>Mendonça Imóveis - CRECI 181564</p>
+    <p>Endereço - Cidade - Estado</p>
+    <p>Siga-nos: Instagram | Facebook</p>
+  </footer>
+
+  <!-- Script integração WhatsApp + Google Sheets -->
+  <script>
+    const form = document.getElementById("leadForm");
+    form.addEventListener("submit", function(event){
+      event.preventDefault();
+
+      let nome = document.getElementById("nome").value;
+      let telefone = document.getElementById("telefone").value;
+      let email = document.getElementById("email").value;
+      let interesse = document.getElementById("interesse").value;
+
+      // Envia para Google Sheets
+      fetch("https://script.google.com/macros/s/AKfycbwgSbgVmHv0ph3fho3i9IfvsveXdRzTvQ5P3yifIwBzyFghkrfwZGL1baFUsVgl0JQC/exec", {
+        method: "POST",
+        body: JSON.stringify({ nome, telefone, email, interesse }),
+        headers: { "Content-Type": "application/json" }
+      }).then(res => console.log("Lead salvo na planilha!"));
+
+      // Abre WhatsApp
+      let mensagem = `Olá, meu nome é ${nome}.%0A` +
+                     `📱 Telefone: ${telefone}%0A` +
+                     `✉️ E-mail: ${email}%0A` +
+                     `🏡 Interesse: ${interesse}%0A` +
+                     `Gostaria de mais informações sobre os imóveis.`;
+
+      let numero = "55SEUNUMERO"; // ex: 5511999999999
+      let url = `https://wa.me/${numero}?text=${mensagem}`;
+      window.open(url, "_blank");
+    });
+  </script>
+
+</body>
+</html>
